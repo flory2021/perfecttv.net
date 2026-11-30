@@ -60,7 +60,7 @@ const slides = [
     description:
       "Une expérience simple, moderne et accessible pour rester connecté à l'information.",
     button: "À propos de Perfect TV",
-    link: "/about",
+    link: "/#",
   },
 ];
 

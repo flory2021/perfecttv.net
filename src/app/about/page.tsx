@@ -35,10 +35,7 @@ function AboutPage() {
       </div>
     </section>
     <p className="text-[32px] font-bold text-center gap-[20px] mt-[30px] md:mt-[62px]">Mathieu : 28 :19 Allez, faites de toutes les nations des disciples, les baptisant au nom du Père, du fils et du saint Esprit</p>
-    <p className="text-[20px] text-center gap-[10px] mt-[15px] md:mt-[20px]">Cet ordre ou commandement de notre seigneur jésus christ a été et continuer d’être d’actualité.</p>
-    <p className="text-[20px] text-center gap-[10px] mt-[15px] md:mt-[20px]">C’est dans ce cadre que le ministère Facilite Fondation a fait de ce commandement du seigneur sa mission principale à travers le ministère de la formation pour la croissance de l’église qui est l’épouse du seigneur Jésus Christ.</p>
-    <p className="text-[20px] text-center gap-[10px] mt-[15px] md:mt-[20px]">Ce Ministère a été créé par le serviteur de Dieu le Révérend Pasteur Abram Krol, missionnaire Hollandais. <br/> Ce ministère puissant et florissant s’est étendu de la hollande vers plusieurs nations dans les continents. <br/> En R.D.Congo ce Ministère est représenté par le Révérend Pasteur LUSWA KASESE Bernandin qui  est également le Directeur  Exécutif de AFRICE en Afrique   <br/>(Mise à jour à suivre)  </p>
-
+    
        <div className="grid grid-cols-1 md:grid-cols-3 gap-[20px] mt-[30px] md:mt-[62px]">
         {data.map((item, index) => (
           <div key={index}>
