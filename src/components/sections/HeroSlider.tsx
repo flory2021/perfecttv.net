@@ -172,6 +172,7 @@ export default function HeroSlider() {
             fill
             priority={index === 0}
             sizes="100vw"
+            unoptimized
             className="object-cover object-center"
           />
         </div>
