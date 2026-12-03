@@ -151,7 +151,7 @@ export default async function ArticlesPage({
 
             <button
               type="submit"
-              className="rounded-lg bg-[#B51226] px-7 py-3 text-sm font-bold text-white transition hover:bg-red-800"
+              className="bg-black text-white hover:bg-gray-800 px-5 py-2 rounded-md transition-colors"
             >
               Rechercher
             </button>
