@@ -6,9 +6,19 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
-const slides = [
+type Slide = {
+  id: string;
+  image: string;
+  category: string;
+  title: string;
+  description: string;
+  button: string;
+  link: string;
+};
+
+const fallbackSlides: Slide[] = [
   {
-    id: 1,
+    id: "1",
     image: "/images/hero5.png",
     category: "Actualité",
     title: "L'information au cœur de Perfect TV",
@@ -18,7 +28,7 @@ const slides = [
     link: "/infos/articles",
   },
   {
-    id: 2,
+    id: "2",
     image: "/images/hero6.png",
     category: "Actualité",
     title: "L'information au cœur de Perfect TV",
@@ -28,7 +38,7 @@ const slides = [
     link: "/infos/articles",
   },
   {
-    id: 3,
+    id: "3",
     image: "/images/hero1.png",
     category: "Infos générales",
     title: "Restez informé de l'essentiel",
@@ -38,7 +48,7 @@ const slides = [
     link: "/infos/articles",
   },
   {
-    id: 4,
+    id: "4",
     image: "/images/hero2.png",
     category: "Médias",
     title: "Découvrez nos contenus multimédias",
@@ -48,7 +58,7 @@ const slides = [
     link: "/photos",
   },
   {
-    id: 5,
+    id: "5",
     image: "/images/hero4.png",
     category: "Perfect TV",
     title: "Une plateforme pensée pour vous",
@@ -60,8 +70,63 @@ const slides = [
 ];
 
 export default function HeroSlider() {
+  const [slides, setSlides] = useState<Slide[]>(fallbackSlides);
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function fetchSlides() {
+      try {
+        const response = await fetch("/api/slides", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (
+          !cancelled &&
+          data.success &&
+          Array.isArray(data.slides) &&
+          data.slides.length > 0
+        ) {
+          const formattedSlides: Slide[] = data.slides.map(
+            (item: {
+              _id: string;
+              image: string;
+              category?: string;
+              title: string;
+              description?: string;
+              button?: string;
+              link?: string;
+            }) => ({
+              id: String(item._id),
+              image: item.image,
+              category: item.category || "Actualité",
+              title: item.title,
+              description: item.description || "",
+              button: item.button || "Découvrir",
+              link: item.link || "/infos/articles",
+            })
+          );
+
+          setSlides(formattedSlides);
+          setCurrent(0);
+        }
+      } catch (error) {
+        console.error("Erreur de chargement du slider:", error);
+      }
+    }
+
+    fetchSlides();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const totalSlides = slides.length;
 
@@ -76,16 +141,16 @@ export default function HeroSlider() {
   };
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || totalSlides <= 1) return;
 
     const timer = setInterval(() => {
-  setCurrent((previous) => (previous + 1) % totalSlides);
-}, 5000);
+      setCurrent((previous) => (previous + 1) % totalSlides);
+    }, 5000);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, totalSlides]);
 
-  const slide = slides[current];
+  const slide = slides[current] || slides[0];
 
   return (
     <section
@@ -144,40 +209,46 @@ export default function HeroSlider() {
       </div>
 
       {/* Flèches */}
-      <button
-        type="button"
-        onClick={previousSlide}
-        aria-label="Slide précédente"
-        className="absolute left-2 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-red-600 sm:flex"
-      >
-        <ArrowLeft className="h-4 w-4" />
-      </button>
+      {totalSlides > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={previousSlide}
+            aria-label="Slide précédente"
+            className="absolute left-2 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-red-600 sm:flex"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
 
-      <button
-        type="button"
-        onClick={nextSlide}
-        aria-label="Slide suivante"
-        className="absolute right-2 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-red-600 sm:flex"
-      >
-        <ArrowRight className="h-4 w-4" />
-      </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Slide suivante"
+            className="absolute right-2 top-1/2 z-20 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-red-600 sm:flex"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </>
+      )}
 
       {/* Indicateurs */}
-      <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5">
-        {slides.map((item, index) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setCurrent(index)}
-            aria-label={`Aller au slide ${index + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === current
-                ? "w-7 bg-red-500"
-                : "w-1.5 bg-white/60 hover:bg-white"
-            }`}
-          />
-        ))}
-      </div>
+      {totalSlides > 1 && (
+        <div className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5">
+          {slides.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setCurrent(index)}
+              aria-label={`Aller au slide ${index + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === current
+                  ? "w-7 bg-red-500"
+                  : "w-1.5 bg-white/60 hover:bg-white"
+              }`}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Compteur */}
       <div className="absolute bottom-2 right-4 z-20 hidden items-center gap-1 text-xs font-bold text-white sm:flex">

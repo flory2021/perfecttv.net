@@ -56,6 +56,11 @@ const modules = [
     description: "Configurer les paramètres du site.",
     icon: Settings,
   },
+   {
+    title: "Slider",
+    description: "Gérer les images et les actualités de la page d'accueil.",
+    icon: Image,
+  },
 ];
 
 export default function AdminDashboard() {
@@ -225,10 +230,8 @@ export default function AdminDashboard() {
                   </div>
 
                   <h3 className="font-bold">{module.title}</h3>
-                  <p className="mt-2 min-h-10 text-sm leading-5 text-slate-500">
-                    {module.description}
-                  </p>
-                  {module.title === "Articles" ? (
+                  <div className="mt-2 min-h-10 text-sm leading-5 text-slate-500">
+                    {module.title === "Articles" ? (
   <Link
     href="/admin/articles"
     className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
@@ -236,12 +239,21 @@ export default function AdminDashboard() {
     <Newspaper size={16} />
     Gérer les articles
   </Link>
+) : module.title === "Slider" ? (
+  <Link
+    href="/admin/slider"
+    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
+  >
+    <Image size={16} />
+    Gérer le slider
+  </Link>
 ) : (
   <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-400">
     <Construction size={15} />
     Module non encore connecté
   </div>
 )}
+                  </div>
                 </article>
               );
             })}
